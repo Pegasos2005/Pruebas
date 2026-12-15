@@ -1,0 +1,98 @@
+<h1>{{ original() ? 'Ficha del paciente' : 'Nuevo paciente' }}</h1>
+<p class="intro">
+  Los campos con * son obligatorios. Es una demo: los datos se guardan solo en este navegador, no
+  introduzcas datos reales.
+</p>
+
+<form [formGroup]="form" (ngSubmit)="guardar()" novalidate autocomplete="off">
+  @for (seccion of secciones; track seccion.titulo) {
+    <fieldset>
+      <legend>{{ seccion.titulo }}</legend>
+      <div class="campos">
+        @for (campo of seccion.campos; track campo.clave) {
+          @let mensaje = error(campo.clave);
+          @let idError = mensaje ? campo.clave + '-error' : null;
+          <div class="campo" [class.ancho]="campo.tipo === 'notas'">
+            <label [for]="campo.clave"
+              >{{ campo.etiqueta }}{{ campo.obligatorio ? ' *' : '' }}</label
+            >
+
+            @switch (campo.tipo) {
+              @case ('company') {
+                <select
+                  [id]="campo.clave"
+                  [formControlName]="campo.clave"
+                  [attr.aria-required]="campo.obligatorio"
+                  [attr.aria-invalid]="!!mensaje"
+                  [attr.aria-describedby]="idError"
+                >
+                  <option value="" disabled>Elige una empresa</option>
+                  @for (company of companies; track company.nombre) {
+                    <option [value]="company.nombre">{{ company.nombre }}</option>
+                  }
+                </select>
+              }
+              @case ('notas') {
+                <textarea
+                  rows="5"
+                  [id]="campo.clave"
+                  [formControlName]="campo.clave"
+                  [attr.maxlength]="maxNotas"
+                  [attr.aria-invalid]="!!mensaje"
+                  aria-describedby="notas-contador"
+                ></textarea>
+                <p id="notas-contador" class="contador">
+                  {{ form.controls.notas.value.length }} de {{ maxNotas }} caracteres
+                </p>
+              }
+              @case ('precio') {
+                <input
+                  type="number"
+                  min="0"
+                  step="any"
+                  [id]="campo.clave"
+                  [formControlName]="campo.clave"
+                  [attr.aria-invalid]="!!mensaje"
+                  [attr.aria-describedby]="idError"
+                />
+              }
+              @default {
+                <input
+                  [type]="campo.tipo === 'fecha' ? 'text' : campo.tipo"
+                  [id]="campo.clave"
+                  [formControlName]="campo.clave"
+                  [attr.inputmode]="campo.tipo === 'fecha' ? 'numeric' : null"
+                  [attr.placeholder]="campo.tipo === 'fecha' ? 'DD-MM-AAAA' : campo.ejemplo"
+                  [attr.list]="campo.sugerencias ? campo.clave + '-lista' : null"
+                  [attr.aria-required]="campo.obligatorio"
+                  [attr.aria-invalid]="!!mensaje"
+                  [attr.aria-describedby]="idError"
+                  (blur)="normalizar(campo)"
+                />
+                @if (campo.sugerencias) {
+                  <datalist [id]="campo.clave + '-lista'">
+                    @for (sugerencia of campo.sugerencias; track sugerencia) {
+                      <option [value]="sugerencia"></option>
+                    }
+                  </datalist>
+                }
+              }
+            }
+
+            @if (mensaje) {
+              <p class="error" [id]="idError">{{ mensaje }}</p>
+            }
+          </div>
+        }
+      </div>
+    </fieldset>
+  }
+
+  <div class="acciones">
+    <button type="submit" class="principal">Guardar</button>
+    <button type="button" (click)="volver()">Cancelar</button>
+    @if (original(); as paciente) {
+      <button type="button" class="borrar" (click)="borrar(paciente)">Borrar paciente</button>
+    }
+  </div>
+</form>

@@ -1,24 +1,85 @@
 <a class="volver" routerLink="/calendar">‹ Volver al calendario</a>
-<h1>Pacientes</h1>
+
+<div class="cabecera">
+  <div class="selector" #selector>
+    <h1>
+      <button
+        type="button"
+        aria-controls="menu-vista"
+        [attr.aria-expanded]="menuAbierto()"
+        (click)="menuAbierto.set(!menuAbierto())"
+      >
+        {{ facturas() ? 'Facturas' : 'Pacientes' }}
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </button>
+    </h1>
+    <div id="menu-vista" class="menu" [hidden]="!menuAbierto()">
+      <a
+        routerLink="/patients"
+        [queryParams]="{ week: semanaIso(), view: facturas() ? null : 'invoices' }"
+        (click)="menuAbierto.set(false)"
+        >{{ facturas() ? 'Pacientes' : 'Facturas' }}</a
+      >
+    </div>
+  </div>
+
+  @if (!facturas()) {
+    <a class="nuevo" routerLink="/patients/new" [queryParams]="{ week: semanaIso() }"
+      >Añadir paciente</a
+    >
+  }
+</div>
+
 <p class="semana">{{ semana() }}</p>
 
 @if (pacientes().length) {
-  <table>
-    <thead>
-      <tr>
-        <th scope="col">Nombre</th>
-        <th scope="col">Estancia</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (paciente of pacientes(); track paciente.id) {
+  <div class="tabla">
+    <table>
+      <thead>
         <tr>
-          <td>{{ paciente.nombre }}</td>
-          <td>Semana {{ paciente.semanaActual }} de {{ paciente.semanas }}</td>
+          <th scope="col">Nombre</th>
+          <th scope="col">Apellido</th>
+          @if (facturas()) {
+            <th scope="col">DNI</th>
+            <th scope="col">Empresa</th>
+            <th scope="col" class="numero">Coste</th>
+          } @else {
+            <th scope="col">Aprobación psicólogo</th>
+            <th scope="col">Aprobación fisio</th>
+            <th scope="col">Empresa</th>
+          }
         </tr>
-      }
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        @for (paciente of pacientes(); track paciente.id) {
+          <tr>
+            <td>
+              <a
+                class="ficha"
+                [routerLink]="['/patients', paciente.id]"
+                [queryParams]="{ week: semanaIso(), view: facturas() ? 'invoices' : null }"
+                >{{ paciente.nombre }}</a
+              >
+            </td>
+            <td>{{ paciente.apellido }}</td>
+            @if (facturas()) {
+              <td>{{ paciente.dni }}</td>
+              <td>{{ paciente.company }}</td>
+              <td class="numero">{{ coste(paciente.precio) }}</td>
+            } @else {
+              <td [class.pendiente]="!paciente.fechaAprobacionPsicologo">
+                {{ fecha(paciente.fechaAprobacionPsicologo) || 'Pendiente' }}
+              </td>
+              <td [class.pendiente]="!paciente.fechaAprobacionFisio">
+                {{ fecha(paciente.fechaAprobacionFisio) || 'Pendiente' }}
+              </td>
+              <td>{{ paciente.company }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
 } @else {
   <p class="vacio">No hay pacientes esta semana.</p>
 }

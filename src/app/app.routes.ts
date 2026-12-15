@@ -20,6 +20,14 @@ export const routes: Routes = [
         path: 'patients',
         loadComponent: () => import('./patients/patients').then((m) => m.Patients),
       },
+      {
+        path: 'patients/new',
+        loadComponent: () => import('./patient-form/patient-form').then((m) => m.PatientForm),
+      },
+      {
+        path: 'patients/:id',
+        loadComponent: () => import('./patient-form/patient-form').then((m) => m.PatientForm),
+      },
       { path: '**', redirectTo: '/calendar' },
     ],
   },

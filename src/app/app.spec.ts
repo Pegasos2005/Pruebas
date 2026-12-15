@@ -27,6 +27,7 @@ describe('App', () => {
 
   beforeEach(() => {
     sessionStorage.clear();
+    localStorage.clear();
     TestBed.configureTestingModule({
       providers: [provideRouter(routes, withComponentInputBinding())],
     });
@@ -99,6 +100,82 @@ describe('App', () => {
       await clic('.salir');
       await vi.waitFor(() => expect(router.url).toBe('/login'));
       expect(sessionStorage.length).toBe(0);
+    });
+
+    const textos = (selector: string) =>
+      [...raiz().querySelectorAll(selector)].map((celda) => celda.textContent!.trim());
+
+    async function rellenar(valores: Record<string, string>) {
+      for (const [id, valor] of Object.entries(valores)) {
+        const campo = uno<HTMLInputElement>(`#${id}`);
+        campo.value = valor;
+        campo.dispatchEvent(new Event(campo.tagName === 'SELECT' ? 'change' : 'input'));
+        campo.dispatchEvent(new Event('blur'));
+      }
+      await harness.fixture.whenStable();
+    }
+
+    it('ordena por empresa y nombre, y cambia a facturas', async () => {
+      await harness.navigateByUrl('/patients');
+      expect(textos('td:last-child')).toEqual(['Diabetes', 'Hjärta', 'PH', 'PH', 'SoF']);
+      expect(textos('td:first-child')).toEqual(['Lars', 'Elsa', 'Maja', 'Nils', 'Astrid']);
+
+      await clic('h1 button');
+      await clic('#menu-vista a');
+      await vi.waitFor(() => expect(router.url).toContain('view=invoices'));
+      await harness.fixture.whenStable();
+      expect(textos('th')).toEqual(['Nombre', 'Apellido', 'DNI', 'Empresa', 'Coste']);
+      expect(textos('td:last-child')[0]).toMatch(/12\.800\sSEK/);
+    });
+
+    it('crea, edita y borra un paciente, y lo guarda en el navegador', async () => {
+      await harness.navigateByUrl('/patients/new?week=2027-03-03');
+      expect(uno<HTMLInputElement>('#fechaSalida').value).toBe('09-03-2027');
+      await rellenar({
+        nombre: 'Ada',
+        apellido: 'Prueba',
+        dni: '198001010000',
+        company: 'RA',
+        fechaAprobacionFisio: '1/2/2027',
+      });
+      await clic('button[type=submit]');
+      await vi.waitFor(() => expect(router.url).toBe('/patients?week=2027-03-03'));
+      await harness.fixture.whenStable();
+      expect(textos('td')).toEqual(['Ada', 'Prueba', 'Pendiente', '01-02-2027', 'RA']);
+      expect(JSON.parse(localStorage.getItem('svenskareapp.patients')!).at(-1)).toMatchObject({
+        dni: '19800101-0000',
+        fechaEntrada: '2027-03-03',
+        precio: null,
+      });
+
+      await clic('.ficha');
+      await vi.waitFor(() => expect(uno('h1').textContent).toBe('Ficha del paciente'));
+      await rellenar({ nombre: 'Eva' });
+      await clic('button[type=submit]');
+      await vi.waitFor(() => expect(textos('td')[0]).toBe('Eva'));
+
+      await clic('.ficha');
+      await vi.waitFor(() => expect(uno('.borrar')).toBeTruthy());
+      vi.stubGlobal('confirm', () => true);
+      await clic('.borrar');
+      vi.unstubAllGlobals();
+      await vi.waitFor(() => expect(uno('.vacio')).toBeTruthy());
+    });
+
+    it('no guarda datos incorrectos', async () => {
+      await harness.navigateByUrl('/patients/new');
+      await rellenar({ dni: '12345678Z', fechaSalida: '01-01-2020', codigoMedico: 'ab1' });
+      await clic('button[type=submit]');
+      expect(router.url).toBe('/patients/new');
+      expect([...raiz().querySelectorAll('.error')].map((e) => e.id)).toEqual([
+        'nombre-error',
+        'apellido-error',
+        'dni-error',
+        'fechaSalida-error',
+        'company-error',
+        'codigoMedico-error',
+      ]);
+      expect(localStorage.length).toBe(0);
     });
   });
 });
