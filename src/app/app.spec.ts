@@ -51,7 +51,7 @@ describe('App', () => {
     it('avisa si la contraseña es incorrecta', async () => {
       await enviar('ejemplo@gmail.com', 'otra');
       expect(router.url).toBe('/login');
-      expect(uno('[role=alert]').textContent).toContain('no son correctos');
+      expect(uno('[role=alert]').textContent).toContain('Fel e-postadress');
     });
 
     it('marca los campos vacíos', async () => {
@@ -84,11 +84,11 @@ describe('App', () => {
     });
 
     it('abre un solo panel a la vez y lo cierra al pulsar fuera', async () => {
-      await clic('[aria-label=Notificaciones]');
+      await clic('[aria-label=Aviseringar]');
       expect(uno('#panel-avisos').hidden).toBe(false);
-      expect(uno('#panel-avisos').textContent).toContain('No hay notificaciones actualmente');
+      expect(uno('#panel-avisos').textContent).toContain('Det finns inga aviseringar just nu');
 
-      await clic('[aria-label=Usuario]');
+      await clic('[aria-label=Användare]');
       expect(uno('#panel-avisos').hidden).toBe(true);
       expect(uno('#panel-usuario').hidden).toBe(false);
 
@@ -124,8 +124,8 @@ describe('App', () => {
       await clic('#menu-vista a');
       await vi.waitFor(() => expect(router.url).toContain('view=invoices'));
       await harness.fixture.whenStable();
-      expect(textos('th')).toEqual(['Nombre', 'Apellido', 'DNI', 'Empresa', 'Coste']);
-      expect(textos('td:last-child')[0]).toMatch(/12\.800\sSEK/);
+      expect(textos('th')).toEqual(['Förnamn', 'Efternamn', 'Personnummer', 'Företag', 'Kostnad']);
+      expect(textos('td:last-child')[0]).toMatch(/^12\s800\skr$/);
     });
 
     it('muestra en el panel el paciente elegido', async () => {
@@ -137,7 +137,7 @@ describe('App', () => {
       expect(textos('dd')).toContain('19820726-0000');
 
       await clic('.editar');
-      await vi.waitFor(() => expect(uno('h1').textContent).toBe('Ficha del paciente'));
+      await vi.waitFor(() => expect(uno('h1').textContent).toBe('Patientuppgifter'));
       await clic('.acciones button:nth-child(2)');
       await vi.waitFor(() => expect(uno('h2')?.textContent).toBe('Elsa Testsson'));
     });
@@ -155,7 +155,7 @@ describe('App', () => {
       await clic('button[type=submit]');
       await vi.waitFor(() => expect(router.url).toMatch(/^\/patients\?week=2027-03-03&patient=/));
       await harness.fixture.whenStable();
-      expect(textos('td')).toEqual(['Ada', 'Prueba', 'Pendiente', '01-02-2027', 'RA']);
+      expect(textos('td')).toEqual(['Ada', 'Prueba', 'Väntar', '01-02-2027', 'RA']);
       expect(JSON.parse(localStorage.getItem('svenskareapp.patients')!).at(-1)).toMatchObject({
         dni: '19800101-0000',
         fechaEntrada: '2027-03-03',
@@ -163,7 +163,7 @@ describe('App', () => {
       });
 
       await clic('.editar');
-      await vi.waitFor(() => expect(uno('h1').textContent).toBe('Ficha del paciente'));
+      await vi.waitFor(() => expect(uno('h1').textContent).toBe('Patientuppgifter'));
       await rellenar({ nombre: 'Eva' });
       await clic('button[type=submit]');
       await vi.waitFor(() => expect(textos('td')[0]).toBe('Eva'));

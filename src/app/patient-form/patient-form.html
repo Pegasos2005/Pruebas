@@ -1,7 +1,7 @@
-<h1>{{ original() ? 'Ficha del paciente' : 'Nuevo paciente' }}</h1>
+<h1>{{ original() ? 'Patientuppgifter' : 'Ny patient' }}</h1>
 <p class="intro">
-  Los campos con * son obligatorios. Es una demo: los datos se guardan solo en este navegador, no
-  introduzcas datos reales.
+  Fält med * är obligatoriska. Detta är en demo: uppgifterna sparas bara i den här webbläsaren. Ange
+  inga riktiga uppgifter.
 </p>
 
 <form [formGroup]="form" (ngSubmit)="guardar()" novalidate autocomplete="off">
@@ -26,7 +26,7 @@
                   [attr.aria-invalid]="!!mensaje"
                   [attr.aria-describedby]="idError"
                 >
-                  <option value="" disabled>Elige una empresa</option>
+                  <option value="" disabled>Välj företag</option>
                   @for (company of companies; track company.nombre) {
                     <option [value]="company.nombre">{{ company.nombre }}</option>
                   }
@@ -42,7 +42,7 @@
                   aria-describedby="notas-contador"
                 ></textarea>
                 <p id="notas-contador" class="contador">
-                  {{ form.controls.notas.value.length }} de {{ maxNotas }} caracteres
+                  {{ form.controls.notas.value.length }} av {{ maxNotas }} tecken
                 </p>
               }
               @case ('precio') {
@@ -62,7 +62,7 @@
                   [id]="campo.clave"
                   [formControlName]="campo.clave"
                   [attr.inputmode]="campo.tipo === 'fecha' ? 'numeric' : null"
-                  [attr.placeholder]="campo.tipo === 'fecha' ? 'DD-MM-AAAA' : campo.ejemplo"
+                  [attr.placeholder]="campo.tipo === 'fecha' ? 'DD-MM-ÅÅÅÅ' : campo.ejemplo"
                   [attr.list]="campo.sugerencias ? campo.clave + '-lista' : null"
                   [attr.aria-required]="campo.obligatorio"
                   [attr.aria-invalid]="!!mensaje"
@@ -89,10 +89,10 @@
   }
 
   <div class="acciones">
-    <button type="submit" class="principal">Guardar</button>
-    <button type="button" (click)="volver()">Cancelar</button>
+    <button type="submit" class="principal">Spara</button>
+    <button type="button" (click)="volver()">Avbryt</button>
     @if (original(); as paciente) {
-      <button type="button" class="borrar" (click)="borrar(paciente)">Borrar paciente</button>
+      <button type="button" class="borrar" (click)="borrar(paciente)">Ta bort patient</button>
     }
   </div>
 </form>

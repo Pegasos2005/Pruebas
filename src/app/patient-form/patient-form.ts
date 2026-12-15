@@ -118,16 +118,16 @@ export class PatientForm implements OnInit {
     const errores = control.errors;
     if (!errores) {
       return clave === 'fechaSalida' && this.form.hasError('rango')
-        ? 'La salida no puede ser anterior a la entrada.'
+        ? 'Avresan kan inte vara före ankomsten.'
         : null;
     }
-    if (errores['required'] || errores['pattern']) return 'Este campo es obligatorio.';
-    if (errores['email']) return 'Escribe un correo válido.';
-    if (errores['fecha']) return 'Escribe una fecha real, como 16-12-2026.';
-    if (errores['dni']) return 'Usa el formato AAAAMMDD-XXXX.';
-    if (errores['codigo']) return 'Deben ser 6 letras o números.';
-    if (errores['min']) return 'El precio no puede ser negativo.';
-    return `Como máximo ${MAX_NOTAS} caracteres.`;
+    if (errores['required'] || errores['pattern']) return 'Fältet är obligatoriskt.';
+    if (errores['email']) return 'Ange en giltig e-postadress.';
+    if (errores['fecha']) return 'Ange ett giltigt datum, t.ex. 16-12-2026.';
+    if (errores['dni']) return 'Använd formatet ÅÅÅÅMMDD-XXXX.';
+    if (errores['codigo']) return 'Koden ska ha 6 bokstäver eller siffror.';
+    if (errores['min']) return 'Priset kan inte vara negativt.';
+    return `Högst ${MAX_NOTAS} tecken.`;
   }
 
   /** Al salir del campo, completa los guiones: `16122026` → `16-12-2026`. */
@@ -173,7 +173,9 @@ export class PatientForm implements OnInit {
   }
 
   protected borrar(paciente: Patient): void {
-    if (confirm(`¿Borrar a ${paciente.nombre} ${paciente.apellido}? No se puede deshacer.`)) {
+    if (
+      confirm(`Vill du ta bort ${paciente.nombre} ${paciente.apellido}? Det går inte att ångra.`)
+    ) {
       this.store.borrar(paciente.id);
       this.volver(undefined, null);
     }

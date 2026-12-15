@@ -22,7 +22,7 @@ const MES_Y_ANO = new Intl.DateTimeFormat(IDIOMA, { month: 'long', year: 'numeri
   templateUrl: './calendar.html',
 })
 export class Calendar {
-  protected readonly diasSemana = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+  protected readonly diasSemana = ['Mån', 'Tis', 'Ons', 'Tor', 'Fre', 'Lör', 'Sön'];
   protected readonly hoy = aIso(new Date());
 
   /** Día 1 del mes visible. */

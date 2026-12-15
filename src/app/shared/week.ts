@@ -1,6 +1,6 @@
 /** Las reservas van por semanas que empiezan en miércoles y acaban el martes siguiente. */
 const MIERCOLES = 3;
-export const IDIOMA = 'es';
+export const IDIOMA = 'sv';
 
 export function sumarDias(fecha: Date, dias: number): Date {
   return new Date(fecha.getFullYear(), fecha.getMonth(), fecha.getDate() + dias);
@@ -34,7 +34,7 @@ const DIA_Y_MES = new Intl.DateTimeFormat(IDIOMA, {
   month: 'long',
 });
 
-/** Por ejemplo: «miércoles, 16 de diciembre – martes, 22 de diciembre». */
+/** Por ejemplo: «onsdag 16 december – tisdag 22 december». */
 export function textoSemana(inicio: Date): string {
   return `${DIA_Y_MES.format(inicio)} – ${DIA_Y_MES.format(sumarDias(inicio, 6))}`;
 }

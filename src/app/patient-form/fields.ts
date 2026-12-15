@@ -21,63 +21,63 @@ export const MAX_NOTAS = 500;
 // prettier-ignore
 export const SECCIONES: Seccion[] = [
   {
-    titulo: 'Datos personales',
+    titulo: 'Personuppgifter',
     campos: [
-      { clave: 'nombre', etiqueta: 'Nombre', tipo: 'text', obligatorio: true },
-      { clave: 'apellido', etiqueta: 'Apellido', tipo: 'text', obligatorio: true },
-      { clave: 'dni', etiqueta: 'DNI sueco', tipo: 'text', obligatorio: true, ejemplo: 'AAAAMMDD-XXXX' },
-      { clave: 'telefono', etiqueta: 'Teléfono', tipo: 'tel' },
-      { clave: 'mail', etiqueta: 'Mail', tipo: 'email' },
-      { clave: 'alergias', etiqueta: 'Alergias', tipo: 'text' },
+      { clave: 'nombre', etiqueta: 'Förnamn', tipo: 'text', obligatorio: true },
+      { clave: 'apellido', etiqueta: 'Efternamn', tipo: 'text', obligatorio: true },
+      { clave: 'dni', etiqueta: 'Personnummer', tipo: 'text', obligatorio: true, ejemplo: 'ÅÅÅÅMMDD-XXXX' },
+      { clave: 'telefono', etiqueta: 'Telefon', tipo: 'tel' },
+      { clave: 'mail', etiqueta: 'E-post', tipo: 'email' },
+      { clave: 'alergias', etiqueta: 'Allergier', tipo: 'text' },
     ],
   },
   {
-    titulo: 'Estancia',
+    titulo: 'Vistelse',
     campos: [
-      { clave: 'fechaEntrada', etiqueta: 'Fecha de entrada', tipo: 'fecha', obligatorio: true },
-      { clave: 'fechaSalida', etiqueta: 'Fecha de salida', tipo: 'fecha', obligatorio: true },
+      { clave: 'fechaEntrada', etiqueta: 'Ankomstdatum', tipo: 'fecha', obligatorio: true },
+      { clave: 'fechaSalida', etiqueta: 'Avresedatum', tipo: 'fecha', obligatorio: true },
       {
-        clave: 'programa', etiqueta: 'Programa', tipo: 'text',
-        sugerencias: ['Recuperación de vitamina D', 'Desestrés', 'Lesión lumbar'],
+        clave: 'programa', etiqueta: 'Program', tipo: 'text',
+        sugerencias: ['D-vitaminbehandling', 'Stresshantering', 'Ländryggsbesvär'],
       },
-      { clave: 'hotel', etiqueta: 'Hotel', tipo: 'text' },
+      { clave: 'hotel', etiqueta: 'Hotell', tipo: 'text' },
     ],
   },
   {
-    titulo: 'Empresa',
+    titulo: 'Företag',
     campos: [
-      { clave: 'company', etiqueta: 'Empresa', tipo: 'company', obligatorio: true },
-      { clave: 'correoJefe', etiqueta: 'Correo del jefe', tipo: 'email' },
-      { clave: 'telefonoJefe', etiqueta: 'Teléfono del jefe', tipo: 'tel' },
+      { clave: 'company', etiqueta: 'Företag', tipo: 'company', obligatorio: true },
+      { clave: 'correoJefe', etiqueta: 'Chefens e-post', tipo: 'email' },
+      { clave: 'telefonoJefe', etiqueta: 'Chefens telefon', tipo: 'tel' },
     ],
   },
   {
-    titulo: 'Familiar',
+    titulo: 'Anhörig',
     campos: [
-      { clave: 'nombreFamiliar', etiqueta: 'Nombre del familiar', tipo: 'text' },
-      { clave: 'telefonoFamiliar', etiqueta: 'Teléfono del familiar', tipo: 'tel' },
+      { clave: 'nombreFamiliar', etiqueta: 'Anhörigs namn', tipo: 'text' },
+      { clave: 'telefonoFamiliar', etiqueta: 'Anhörigs telefon', tipo: 'tel' },
     ],
   },
   {
-    titulo: 'Ficha médica',
+    titulo: 'Medicinska uppgifter',
     campos: [
-      { clave: 'nombreMedico', etiqueta: 'Nombre del médico', tipo: 'text' },
-      { clave: 'numeroMedico', etiqueta: 'Número médico', tipo: 'text' },
-      { clave: 'codigoMedico', etiqueta: 'Código médico', tipo: 'text', ejemplo: 'XXXXXX' },
-      { clave: 'fechaAprobacionPsicologo', etiqueta: 'Aprobación del psicólogo', tipo: 'fecha' },
-      { clave: 'fechaAprobacionFisio', etiqueta: 'Aprobación del fisioterapeuta', tipo: 'fecha' },
+      { clave: 'nombreMedico', etiqueta: 'Läkarens namn', tipo: 'text' },
+      { clave: 'numeroMedico', etiqueta: 'Läkarnummer', tipo: 'text' },
+      { clave: 'codigoMedico', etiqueta: 'Medicinsk kod', tipo: 'text', ejemplo: 'XXXXXX' },
+      { clave: 'fechaAprobacionPsicologo', etiqueta: 'Godkänd av psykolog', tipo: 'fecha' },
+      { clave: 'fechaAprobacionFisio', etiqueta: 'Godkänd av fysioterapeut', tipo: 'fecha' },
     ],
   },
   {
-    titulo: 'Facturación',
+    titulo: 'Fakturering',
     campos: [
-      { clave: 'precio', etiqueta: 'Precio (SEK)', tipo: 'precio' },
-      { clave: 'numeroFactura', etiqueta: 'Número de factura', tipo: 'text' },
+      { clave: 'precio', etiqueta: 'Pris (SEK)', tipo: 'precio' },
+      { clave: 'numeroFactura', etiqueta: 'Fakturanummer', tipo: 'text' },
     ],
   },
   {
-    titulo: 'Notas',
-    campos: [{ clave: 'notas', etiqueta: 'Notas', tipo: 'notas' }],
+    titulo: 'Anteckningar',
+    campos: [{ clave: 'notas', etiqueta: 'Anteckningar', tipo: 'notas' }],
   },
 ];
 

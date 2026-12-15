@@ -2,13 +2,13 @@
   <div class="cabecera">
     <h1 aria-live="polite">{{ titulo() }}</h1>
     <div class="controles">
-      <button type="button" aria-label="Mes anterior" (click)="cambiarMes(-1)">‹</button>
-      <button type="button" (click)="irAHoy()">Hoy</button>
-      <button type="button" aria-label="Mes siguiente" (click)="cambiarMes(1)">›</button>
+      <button type="button" aria-label="Föregående månad" (click)="cambiarMes(-1)">‹</button>
+      <button type="button" (click)="irAHoy()">Idag</button>
+      <button type="button" aria-label="Nästa månad" (click)="cambiarMes(1)">›</button>
     </div>
   </div>
 
-  <p class="ayuda">{{ textoDestacada() ?? 'Elige una semana para ver sus pacientes.' }}</p>
+  <p class="ayuda">{{ textoDestacada() ?? 'Välj en vecka för att se patienterna.' }}</p>
 
   <div class="rejilla" aria-hidden="true">
     @for (nombre of diasSemana; track nombre) {
@@ -29,7 +29,7 @@
         [class.ultimo]="dia.ultimo"
         [class.hoy]="dia.iso === hoy"
         [attr.tabindex]="dia.primero ? 0 : -1"
-        [attr.aria-label]="'Semana: ' + dia.etiqueta"
+        [attr.aria-label]="'Vecka: ' + dia.etiqueta"
         (mouseenter)="destacada.set(dia.semana)"
         (focus)="destacada.set(dia.semana)"
         (blur)="destacada.set(null)"

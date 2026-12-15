@@ -53,18 +53,18 @@ export class Patients {
   protected detalles(p: Patient): { etiqueta: string; valor: string; pendiente?: boolean }[] {
     const aprobacion = (etiqueta: string, iso: string) => ({
       etiqueta,
-      valor: isoATexto(iso) || 'Pendiente',
+      valor: isoATexto(iso) || 'Väntar',
       pendiente: !iso,
     });
     return [
-      { etiqueta: 'DNI', valor: p.dni },
-      { etiqueta: 'Entrada', valor: isoATexto(p.fechaEntrada) },
-      { etiqueta: 'Salida', valor: isoATexto(p.fechaSalida) },
-      { etiqueta: 'Programa', valor: p.programa || '—' },
-      { etiqueta: 'Hotel', valor: p.hotel || '—' },
-      aprobacion('Psicólogo', p.fechaAprobacionPsicologo),
-      aprobacion('Fisio', p.fechaAprobacionFisio),
-      { etiqueta: 'Precio', valor: this.coste(p.precio) },
+      { etiqueta: 'Personnummer', valor: p.dni },
+      { etiqueta: 'Ankomst', valor: isoATexto(p.fechaEntrada) },
+      { etiqueta: 'Avresa', valor: isoATexto(p.fechaSalida) },
+      { etiqueta: 'Program', valor: p.programa || '—' },
+      { etiqueta: 'Hotell', valor: p.hotel || '—' },
+      aprobacion('Psykolog', p.fechaAprobacionPsicologo),
+      aprobacion('Fysioterapeut', p.fechaAprobacionFisio),
+      { etiqueta: 'Pris', valor: this.coste(p.precio) },
     ];
   }
 

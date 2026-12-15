@@ -5,7 +5,7 @@
     <button
       type="button"
       class="icono"
-      aria-label="Notificaciones"
+      aria-label="Aviseringar"
       aria-controls="panel-avisos"
       [attr.aria-expanded]="abierto() === 'avisos'"
       (click)="alternar('avisos')"
@@ -16,7 +16,7 @@
       </svg>
     </button>
     <div id="panel-avisos" class="panel" [hidden]="abierto() !== 'avisos'">
-      <p>No hay notificaciones actualmente</p>
+      <p>Det finns inga aviseringar just nu</p>
     </div>
   </div>
 
@@ -24,7 +24,7 @@
     <button
       type="button"
       class="icono"
-      aria-label="Usuario"
+      aria-label="Användare"
       aria-controls="panel-usuario"
       [attr.aria-expanded]="abierto() === 'usuario'"
       (click)="alternar('usuario')"
@@ -36,7 +36,7 @@
     </button>
     <div id="panel-usuario" class="panel" [hidden]="abierto() !== 'usuario'">
       <p class="correo">{{ correo() }}</p>
-      <button type="button" class="salir" (click)="salir()">Cerrar sesión</button>
+      <button type="button" class="salir" (click)="salir()">Logga ut</button>
     </div>
   </div>
 </header>

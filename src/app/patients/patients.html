@@ -1,6 +1,6 @@
 <div class="paneles">
   <section class="panel" #lista>
-    <a class="volver" routerLink="/calendar">‹ Volver al calendario</a>
+    <a class="volver" routerLink="/calendar">‹ Tillbaka till kalendern</a>
 
     <div class="cabecera">
       <div class="selector" #selector>
@@ -11,7 +11,7 @@
             [attr.aria-expanded]="menuAbierto()"
             (click)="menuAbierto.set(!menuAbierto())"
           >
-            {{ facturas() ? 'Facturas' : 'Pacientes' }}
+            {{ facturas() ? 'Fakturor' : 'Patienter' }}
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
           </button>
         </h1>
@@ -24,14 +24,14 @@
               patient: patient(),
             }"
             (click)="menuAbierto.set(false)"
-            >{{ facturas() ? 'Pacientes' : 'Facturas' }}</a
+            >{{ facturas() ? 'Patienter' : 'Fakturor' }}</a
           >
         </div>
       </div>
 
       @if (!facturas()) {
         <a class="boton nuevo" routerLink="/patients/new" [queryParams]="{ week: semanaIso() }"
-          >Añadir paciente</a
+          >Lägg till patient</a
         >
       }
     </div>
@@ -43,16 +43,16 @@
         <table>
           <thead>
             <tr>
-              <th scope="col">Nombre</th>
-              <th scope="col">Apellido</th>
+              <th scope="col">Förnamn</th>
+              <th scope="col">Efternamn</th>
               @if (facturas()) {
-                <th scope="col">DNI</th>
-                <th scope="col">Empresa</th>
-                <th scope="col" class="numero">Coste</th>
+                <th scope="col">Personnummer</th>
+                <th scope="col">Företag</th>
+                <th scope="col" class="numero">Kostnad</th>
               } @else {
-                <th scope="col">Aprobación psicólogo</th>
-                <th scope="col">Aprobación fisio</th>
-                <th scope="col">Empresa</th>
+                <th scope="col">Godkänd av psykolog</th>
+                <th scope="col">Godkänd av fysioterapeut</th>
+                <th scope="col">Företag</th>
               }
             </tr>
           </thead>
@@ -77,10 +77,10 @@
                   <td class="numero">{{ coste(paciente.precio) }}</td>
                 } @else {
                   <td [class.pendiente]="!paciente.fechaAprobacionPsicologo">
-                    {{ fecha(paciente.fechaAprobacionPsicologo) || 'Pendiente' }}
+                    {{ fecha(paciente.fechaAprobacionPsicologo) || 'Väntar' }}
                   </td>
                   <td [class.pendiente]="!paciente.fechaAprobacionFisio">
-                    {{ fecha(paciente.fechaAprobacionFisio) || 'Pendiente' }}
+                    {{ fecha(paciente.fechaAprobacionFisio) || 'Väntar' }}
                   </td>
                   <td>{{ paciente.company }}</td>
                 }
@@ -90,7 +90,7 @@
         </table>
       </div>
     } @else {
-      <p class="vacio">No hay pacientes esta semana.</p>
+      <p class="vacio">Det finns inga patienter den här veckan.</p>
     }
   </section>
 
@@ -110,7 +110,7 @@
         class="boton editar"
         [routerLink]="['/patients', paciente.id]"
         [queryParams]="{ week: semanaIso(), view: vista() }"
-        >Editar ficha</a
+        >Redigera uppgifter</a
       >
     }
   </section>
