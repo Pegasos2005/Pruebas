@@ -37,7 +37,7 @@ export class Login {
     }
     const { correo, password } = this.form.getRawValue();
     if (this.auth.login(correo, password)) {
-      void this.router.navigateByUrl('/clientes');
+      void this.router.navigateByUrl('/calendar');
     } else {
       this.credencialesMal.set(true);
     }

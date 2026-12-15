@@ -1,17 +1,17 @@
 <main class="pagina">
   <section class="portada">
-    <p class="marca">Kundpanel</p>
-    <p class="lema">Alla dina kunder på ett ställe</p>
-    <p class="nota">Demowebbplats med fiktiva uppgifter.</p>
+    <p class="marca">SvenskaReApp</p>
+    <p class="lema">Todos tus pacientes, en un mismo sitio</p>
+    <p class="nota">Web de demostración con datos ficticios.</p>
   </section>
 
   <section class="acceso">
     <form [formGroup]="form" (ngSubmit)="entrar()" novalidate>
-      <h1>Logga in</h1>
-      <p class="intro">Logga in med din e-postadress och ditt lösenord.</p>
+      <h1>Iniciar sesión</h1>
+      <p class="intro">Entra con tu correo y tu contraseña.</p>
 
       <div class="campo">
-        <label for="correo">E-postadress</label>
+        <label for="correo">Correo electrónico</label>
         <input
           id="correo"
           type="email"
@@ -21,12 +21,12 @@
           [attr.aria-describedby]="conError('correo') ? 'correo-error' : null"
         />
         @if (conError('correo')) {
-          <p class="error" id="correo-error">Ange en giltig e-postadress.</p>
+          <p class="error" id="correo-error">Escribe un correo válido.</p>
         }
       </div>
 
       <div class="campo">
-        <label for="password">Lösenord</label>
+        <label for="password">Contraseña</label>
         <div class="con-boton">
           <input
             id="password"
@@ -40,24 +40,24 @@
             type="button"
             class="ver"
             aria-controls="password"
-            [attr.aria-label]="verPassword() ? 'Dölj lösenord' : 'Visa lösenord'"
+            [attr.aria-label]="verPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
             (click)="verPassword.set(!verPassword())"
           >
-            {{ verPassword() ? 'Dölj' : 'Visa' }}
+            {{ verPassword() ? 'Ocultar' : 'Mostrar' }}
           </button>
         </div>
         @if (conError('password')) {
-          <p class="error" id="password-error">Ange ditt lösenord.</p>
+          <p class="error" id="password-error">Escribe tu contraseña.</p>
         }
       </div>
 
       <div role="alert">
         @if (credencialesMal()) {
-          <p class="aviso">Fel e-postadress eller lösenord.</p>
+          <p class="aviso">El correo o la contraseña no son correctos.</p>
         }
       </div>
 
-      <button type="submit" class="entrar">Logga in</button>
+      <button type="submit" class="entrar">Entrar</button>
     </form>
   </section>
 </main>

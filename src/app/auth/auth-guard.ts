@@ -8,4 +8,4 @@ export const authGuard: CanActivateFn = () =>
 
 /** Evita volver al login si ya hay sesión. */
 export const invitadoGuard: CanActivateFn = () =>
-  inject(Auth).correo() === null || inject(Router).createUrlTree(['/clientes']);
+  inject(Auth).correo() === null || inject(Router).createUrlTree(['/calendar']);

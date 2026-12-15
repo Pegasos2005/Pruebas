@@ -1,0 +1,42 @@
+<header>
+  <a class="marca" routerLink="/calendar">SvenskaReApp</a>
+
+  <div class="desplegable">
+    <button
+      type="button"
+      class="icono"
+      aria-label="Notificaciones"
+      aria-controls="panel-avisos"
+      [attr.aria-expanded]="abierto() === 'avisos'"
+      (click)="alternar('avisos')"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9" />
+        <path d="M10 20a2.2 2.2 0 0 0 4 0" />
+      </svg>
+    </button>
+    <div id="panel-avisos" class="panel" [hidden]="abierto() !== 'avisos'">
+      <p>No hay notificaciones actualmente</p>
+    </div>
+  </div>
+
+  <div class="desplegable">
+    <button
+      type="button"
+      class="icono"
+      aria-label="Usuario"
+      aria-controls="panel-usuario"
+      [attr.aria-expanded]="abierto() === 'usuario'"
+      (click)="alternar('usuario')"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 20.5c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" />
+      </svg>
+    </button>
+    <div id="panel-usuario" class="panel" [hidden]="abierto() !== 'usuario'">
+      <p class="correo">{{ correo() }}</p>
+      <button type="button" class="salir" (click)="salir()">Cerrar sesión</button>
+    </div>
+  </div>
+</header>

@@ -4,15 +4,23 @@ import { authGuard, invitadoGuard } from './auth/auth-guard';
 export const routes: Routes = [
   {
     path: 'login',
-    title: 'Logga in',
     canActivate: [invitadoGuard],
     loadComponent: () => import('./login/login').then((m) => m.Login),
   },
   {
-    path: 'clientes',
-    title: 'Kunder',
+    path: '',
     canActivate: [authGuard],
-    loadComponent: () => import('./clientes/clientes').then((m) => m.Clientes),
+    loadComponent: () => import('./layout/layout').then((m) => m.Layout),
+    children: [
+      {
+        path: 'calendar',
+        loadComponent: () => import('./calendar/calendar').then((m) => m.Calendar),
+      },
+      {
+        path: 'patients',
+        loadComponent: () => import('./patients/patients').then((m) => m.Patients),
+      },
+      { path: '**', redirectTo: '/calendar' },
+    ],
   },
-  { path: '**', redirectTo: 'clientes' },
 ];

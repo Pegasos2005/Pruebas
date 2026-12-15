@@ -1,0 +1,85 @@
+header {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 3.5rem;
+  padding: 0 1rem 0 1.5rem;
+  background: var(--crema);
+}
+
+.marca {
+  margin-right: auto;
+  color: var(--azul);
+  font-family: var(--fuente-titulo);
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+
+.desplegable {
+  position: relative;
+}
+
+.icono {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--azul);
+  cursor: pointer;
+
+  &:hover,
+  &[aria-expanded='true'] {
+    background: var(--gris-claro);
+  }
+}
+
+svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  right: 0;
+  z-index: 10;
+  width: max-content;
+  max-width: calc(100vw - 5rem);
+  padding: 1rem;
+  border: 1px solid var(--gris-claro);
+  border-radius: 0.25rem;
+  background: var(--blanco);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 51 102 / 15%);
+  font-size: 0.875rem;
+}
+
+.correo {
+  overflow-wrap: anywhere;
+}
+
+.salir {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--azul);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--azul);
+  font-family: var(--fuente-titulo);
+  font-size: 1rem;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--azul);
+    color: var(--blanco);
+  }
+}

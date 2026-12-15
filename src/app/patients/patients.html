@@ -1,0 +1,24 @@
+<a class="volver" routerLink="/calendar">‹ Volver al calendario</a>
+<h1>Pacientes</h1>
+<p class="semana">{{ semana() }}</p>
+
+@if (pacientes().length) {
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Nombre</th>
+        <th scope="col">Estancia</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (paciente of pacientes(); track paciente.id) {
+        <tr>
+          <td>{{ paciente.nombre }}</td>
+          <td>Semana {{ paciente.semanaActual }} de {{ paciente.semanas }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+} @else {
+  <p class="vacio">No hay pacientes esta semana.</p>
+}

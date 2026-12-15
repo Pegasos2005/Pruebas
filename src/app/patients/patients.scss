@@ -1,0 +1,44 @@
+.volver {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--azul);
+  font-family: var(--fuente-ui);
+  font-size: 1.125rem;
+}
+
+h1 {
+  font-size: 2.25rem;
+}
+
+.semana {
+  margin: 0.5rem 0 1.5rem;
+}
+
+table,
+.vacio {
+  width: 100%;
+  border: 1px solid var(--gris-claro);
+  background: var(--blanco);
+}
+
+table {
+  border-collapse: collapse;
+}
+
+.vacio {
+  padding: 1rem;
+}
+
+th,
+td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--gris-claro);
+  text-align: left;
+}
+
+th {
+  color: var(--azul);
+  font-family: var(--fuente-ui);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
