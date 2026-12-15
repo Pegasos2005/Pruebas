@@ -1,0 +1,63 @@
+<main class="pagina">
+  <section class="portada">
+    <p class="marca">Kundpanel</p>
+    <p class="lema">Alla dina kunder på ett ställe</p>
+    <p class="nota">Demowebbplats med fiktiva uppgifter.</p>
+  </section>
+
+  <section class="acceso">
+    <form [formGroup]="form" (ngSubmit)="entrar()" novalidate>
+      <h1>Logga in</h1>
+      <p class="intro">Logga in med din e-postadress och ditt lösenord.</p>
+
+      <div class="campo">
+        <label for="correo">E-postadress</label>
+        <input
+          id="correo"
+          type="email"
+          formControlName="correo"
+          autocomplete="username"
+          [attr.aria-invalid]="conError('correo')"
+          [attr.aria-describedby]="conError('correo') ? 'correo-error' : null"
+        />
+        @if (conError('correo')) {
+          <p class="error" id="correo-error">Ange en giltig e-postadress.</p>
+        }
+      </div>
+
+      <div class="campo">
+        <label for="password">Lösenord</label>
+        <div class="con-boton">
+          <input
+            id="password"
+            [type]="verPassword() ? 'text' : 'password'"
+            formControlName="password"
+            autocomplete="current-password"
+            [attr.aria-invalid]="conError('password')"
+            [attr.aria-describedby]="conError('password') ? 'password-error' : null"
+          />
+          <button
+            type="button"
+            class="ver"
+            aria-controls="password"
+            [attr.aria-label]="verPassword() ? 'Dölj lösenord' : 'Visa lösenord'"
+            (click)="verPassword.set(!verPassword())"
+          >
+            {{ verPassword() ? 'Dölj' : 'Visa' }}
+          </button>
+        </div>
+        @if (conError('password')) {
+          <p class="error" id="password-error">Ange ditt lösenord.</p>
+        }
+      </div>
+
+      <div role="alert">
+        @if (credencialesMal()) {
+          <p class="aviso">Fel e-postadress eller lösenord.</p>
+        }
+      </div>
+
+      <button type="submit" class="entrar">Logga in</button>
+    </form>
+  </section>
+</main>

@@ -1,0 +1,52 @@
+:root {
+  --azul: #003366;
+  --azul-oscuro: #00264d;
+  --crema: #f4f2ed;
+  --burdeos: #660033;
+  --gris-claro: #d9d9d6;
+  --gris-borde: #85857f;
+  --gris-oscuro: #4f4f4f;
+  --blanco: #ffffff;
+
+  --fuente-titulo: 'Oswald', sans-serif;
+  --fuente-texto: 'Merriweather', serif;
+  --fuente-ui: 'Inconsolata', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--crema);
+  color: var(--gris-oscuro);
+  font-family: var(--fuente-texto);
+  line-height: 1.75;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1,
+h2 {
+  color: var(--azul);
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--burdeos);
+  outline-offset: 2px;
+}
