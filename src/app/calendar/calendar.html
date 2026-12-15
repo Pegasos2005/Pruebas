@@ -1,39 +1,41 @@
-<div class="cabecera">
-  <h1 aria-live="polite">{{ titulo() }}</h1>
-  <div class="controles">
-    <button type="button" aria-label="Mes anterior" (click)="cambiarMes(-1)">‹</button>
-    <button type="button" (click)="irAHoy()">Hoy</button>
-    <button type="button" aria-label="Mes siguiente" (click)="cambiarMes(1)">›</button>
+<div class="calendario">
+  <div class="cabecera">
+    <h1 aria-live="polite">{{ titulo() }}</h1>
+    <div class="controles">
+      <button type="button" aria-label="Mes anterior" (click)="cambiarMes(-1)">‹</button>
+      <button type="button" (click)="irAHoy()">Hoy</button>
+      <button type="button" aria-label="Mes siguiente" (click)="cambiarMes(1)">›</button>
+    </div>
   </div>
-</div>
 
-<p class="ayuda">{{ textoDestacada() ?? 'Elige una semana para ver sus pacientes.' }}</p>
+  <p class="ayuda">{{ textoDestacada() ?? 'Elige una semana para ver sus pacientes.' }}</p>
 
-<div class="rejilla" aria-hidden="true">
-  @for (nombre of diasSemana; track nombre) {
-    <span class="nombre">{{ nombre }}</span>
-  }
-</div>
+  <div class="rejilla" aria-hidden="true">
+    @for (nombre of diasSemana; track nombre) {
+      <span class="nombre">{{ nombre }}</span>
+    }
+  </div>
 
-<!-- Con teclado basta una parada por semana: el miércoles. -->
-<div class="rejilla dias" (mouseleave)="destacada.set(null)">
-  @for (dia of dias(); track dia.iso) {
-    <a
-      class="dia"
-      routerLink="/patients"
-      [queryParams]="{ week: dia.semana }"
-      [class.otro-mes]="dia.otroMes"
-      [class.destacado]="dia.semana === destacada()"
-      [class.primero]="dia.primero"
-      [class.ultimo]="dia.ultimo"
-      [class.hoy]="dia.iso === hoy"
-      [attr.tabindex]="dia.primero ? 0 : -1"
-      [attr.aria-label]="'Semana: ' + dia.etiqueta"
-      (mouseenter)="destacada.set(dia.semana)"
-      (focus)="destacada.set(dia.semana)"
-      (blur)="destacada.set(null)"
-    >
-      <span class="numero">{{ dia.numero }}</span>
-    </a>
-  }
+  <!-- Con teclado basta una parada por semana: el miércoles. -->
+  <div class="rejilla dias" (mouseleave)="destacada.set(null)">
+    @for (dia of dias(); track dia.iso) {
+      <a
+        class="dia"
+        routerLink="/patients"
+        [queryParams]="{ week: dia.semana }"
+        [class.otro-mes]="dia.otroMes"
+        [class.destacado]="dia.semana === destacada()"
+        [class.primero]="dia.primero"
+        [class.ultimo]="dia.ultimo"
+        [class.hoy]="dia.iso === hoy"
+        [attr.tabindex]="dia.primero ? 0 : -1"
+        [attr.aria-label]="'Semana: ' + dia.etiqueta"
+        (mouseenter)="destacada.set(dia.semana)"
+        (focus)="destacada.set(dia.semana)"
+        (blur)="destacada.set(null)"
+      >
+        <span class="numero">{{ dia.numero }}</span>
+      </a>
+    }
+  </div>
 </div>

@@ -1,6 +1,28 @@
+.paneles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22.5rem;
+  gap: 1.5rem;
+}
+
+.panel {
+  min-width: 0;
+  padding: 1.5rem 1.75rem;
+  border-radius: 1rem;
+  background: var(--blanco);
+
+  &[hidden] {
+    display: none;
+  }
+
+  // Sin pacientes no hay detalle y la lista ocupa todo el ancho.
+  &:has(+ [hidden]) {
+    grid-column: 1 / -1;
+  }
+}
+
 .volver {
   display: inline-block;
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
   color: var(--azul);
   font-family: var(--fuente-ui);
   font-size: 1.125rem;
@@ -72,9 +94,9 @@ svg {
   }
 }
 
-.nuevo {
-  padding: 0.5rem 1.25rem;
-  border-radius: 0.25rem;
+.boton {
+  padding: 0.5rem 1.5rem;
+  border-radius: 1.5rem;
   background: var(--azul);
   color: var(--blanco);
   font-family: var(--fuente-titulo);
@@ -89,18 +111,8 @@ svg {
   margin: 0.5rem 0 1.5rem;
 }
 
-.tabla,
-.vacio {
-  border: 1px solid var(--gris-claro);
-  background: var(--blanco);
-}
-
 .tabla {
   overflow-x: auto;
-}
-
-.vacio {
-  padding: 1rem;
 }
 
 table {
@@ -148,4 +160,65 @@ tbody tr {
 
 .pendiente {
   color: var(--burdeos);
+}
+
+.elegido {
+  background: var(--crema);
+}
+
+h2 {
+  font-size: 1.75rem;
+  overflow-wrap: anywhere;
+}
+
+.empresa {
+  margin-top: 0.25rem;
+}
+
+dl {
+  margin: 1.25rem 0 1.5rem;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--gris-claro);
+  }
+}
+
+dt {
+  color: var(--azul);
+  font-family: var(--fuente-ui);
+  font-size: 1.125rem;
+}
+
+dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.editar {
+  display: block;
+  text-align: center;
+}
+
+@media (min-width: 70.01rem) {
+  .panel {
+    min-height: calc(100dvh - 6.5rem);
+  }
+}
+
+@media (max-width: 70rem) {
+  .paneles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 40rem) {
+  .panel {
+    padding: 1.25rem 1rem;
+  }
 }

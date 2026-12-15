@@ -1,85 +1,117 @@
-<a class="volver" routerLink="/calendar">‹ Volver al calendario</a>
+<div class="paneles">
+  <section class="panel" #lista>
+    <a class="volver" routerLink="/calendar">‹ Volver al calendario</a>
 
-<div class="cabecera">
-  <div class="selector" #selector>
-    <h1>
-      <button
-        type="button"
-        aria-controls="menu-vista"
-        [attr.aria-expanded]="menuAbierto()"
-        (click)="menuAbierto.set(!menuAbierto())"
-      >
-        {{ facturas() ? 'Facturas' : 'Pacientes' }}
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-      </button>
-    </h1>
-    <div id="menu-vista" class="menu" [hidden]="!menuAbierto()">
-      <a
-        routerLink="/patients"
-        [queryParams]="{ week: semanaIso(), view: facturas() ? null : 'invoices' }"
-        (click)="menuAbierto.set(false)"
-        >{{ facturas() ? 'Pacientes' : 'Facturas' }}</a
-      >
+    <div class="cabecera">
+      <div class="selector" #selector>
+        <h1>
+          <button
+            type="button"
+            aria-controls="menu-vista"
+            [attr.aria-expanded]="menuAbierto()"
+            (click)="menuAbierto.set(!menuAbierto())"
+          >
+            {{ facturas() ? 'Facturas' : 'Pacientes' }}
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </button>
+        </h1>
+        <div id="menu-vista" class="menu" [hidden]="!menuAbierto()">
+          <a
+            routerLink="/patients"
+            [queryParams]="{
+              week: semanaIso(),
+              view: facturas() ? null : 'invoices',
+              patient: patient(),
+            }"
+            (click)="menuAbierto.set(false)"
+            >{{ facturas() ? 'Pacientes' : 'Facturas' }}</a
+          >
+        </div>
+      </div>
+
+      @if (!facturas()) {
+        <a class="boton nuevo" routerLink="/patients/new" [queryParams]="{ week: semanaIso() }"
+          >Añadir paciente</a
+        >
+      }
     </div>
-  </div>
 
-  @if (!facturas()) {
-    <a class="nuevo" routerLink="/patients/new" [queryParams]="{ week: semanaIso() }"
-      >Añadir paciente</a
-    >
-  }
-</div>
+    <p class="semana">{{ semana() }}</p>
 
-<p class="semana">{{ semana() }}</p>
-
-@if (pacientes().length) {
-  <div class="tabla">
-    <table>
-      <thead>
-        <tr>
-          <th scope="col">Nombre</th>
-          <th scope="col">Apellido</th>
-          @if (facturas()) {
-            <th scope="col">DNI</th>
-            <th scope="col">Empresa</th>
-            <th scope="col" class="numero">Coste</th>
-          } @else {
-            <th scope="col">Aprobación psicólogo</th>
-            <th scope="col">Aprobación fisio</th>
-            <th scope="col">Empresa</th>
-          }
-        </tr>
-      </thead>
-      <tbody>
-        @for (paciente of pacientes(); track paciente.id) {
-          <tr>
-            <td>
-              <a
-                class="ficha"
-                [routerLink]="['/patients', paciente.id]"
-                [queryParams]="{ week: semanaIso(), view: facturas() ? 'invoices' : null }"
-                >{{ paciente.nombre }}</a
-              >
-            </td>
-            <td>{{ paciente.apellido }}</td>
-            @if (facturas()) {
-              <td>{{ paciente.dni }}</td>
-              <td>{{ paciente.company }}</td>
-              <td class="numero">{{ coste(paciente.precio) }}</td>
-            } @else {
-              <td [class.pendiente]="!paciente.fechaAprobacionPsicologo">
-                {{ fecha(paciente.fechaAprobacionPsicologo) || 'Pendiente' }}
-              </td>
-              <td [class.pendiente]="!paciente.fechaAprobacionFisio">
-                {{ fecha(paciente.fechaAprobacionFisio) || 'Pendiente' }}
-              </td>
-              <td>{{ paciente.company }}</td>
+    @if (pacientes().length) {
+      <div class="tabla">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Nombre</th>
+              <th scope="col">Apellido</th>
+              @if (facturas()) {
+                <th scope="col">DNI</th>
+                <th scope="col">Empresa</th>
+                <th scope="col" class="numero">Coste</th>
+              } @else {
+                <th scope="col">Aprobación psicólogo</th>
+                <th scope="col">Aprobación fisio</th>
+                <th scope="col">Empresa</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (paciente of pacientes(); track paciente.id) {
+              <tr [class.elegido]="paciente.id === seleccionado()?.id">
+                <td>
+                  <a
+                    class="ficha"
+                    routerLink="/patients"
+                    [queryParams]="{ week: semanaIso(), view: vista(), patient: paciente.id }"
+                    replaceUrl
+                    [attr.aria-current]="paciente.id === seleccionado()?.id ? 'true' : null"
+                    (click)="mostrarDetalle(lista, detalle)"
+                    >{{ paciente.nombre }}</a
+                  >
+                </td>
+                <td>{{ paciente.apellido }}</td>
+                @if (facturas()) {
+                  <td>{{ paciente.dni }}</td>
+                  <td>{{ paciente.company }}</td>
+                  <td class="numero">{{ coste(paciente.precio) }}</td>
+                } @else {
+                  <td [class.pendiente]="!paciente.fechaAprobacionPsicologo">
+                    {{ fecha(paciente.fechaAprobacionPsicologo) || 'Pendiente' }}
+                  </td>
+                  <td [class.pendiente]="!paciente.fechaAprobacionFisio">
+                    {{ fecha(paciente.fechaAprobacionFisio) || 'Pendiente' }}
+                  </td>
+                  <td>{{ paciente.company }}</td>
+                }
+              </tr>
             }
-          </tr>
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <p class="vacio">No hay pacientes esta semana.</p>
+    }
+  </section>
+
+  <section class="panel detalle" #detalle [hidden]="!seleccionado()">
+    @if (seleccionado(); as paciente) {
+      <h2>{{ paciente.nombre }} {{ paciente.apellido }}</h2>
+      <p class="empresa">{{ paciente.company }}</p>
+      <dl>
+        @for (dato of detalles(paciente); track dato.etiqueta) {
+          <div>
+            <dt>{{ dato.etiqueta }}</dt>
+            <dd [class.pendiente]="dato.pendiente">{{ dato.valor }}</dd>
+          </div>
         }
-      </tbody>
-    </table>
-  </div>
-} @else {
-  <p class="vacio">No hay pacientes esta semana.</p>
-}
+      </dl>
+      <a
+        class="boton editar"
+        [routerLink]="['/patients', paciente.id]"
+        [queryParams]="{ week: semanaIso(), view: vista() }"
+        >Editar ficha</a
+      >
+    }
+  </section>
+</div>

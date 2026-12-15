@@ -1,61 +1,43 @@
 .pagina {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr auto;
   min-height: 100dvh;
-}
-
-.portada {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: 3rem;
-  background: var(--azul);
-  color: var(--crema);
+  padding: 1.25rem 1.5rem;
 }
 
 .marca {
-  font-family: var(--fuente-ui);
+  color: var(--azul);
+  font-family: var(--fuente-titulo);
   font-size: 1.125rem;
 }
 
-.lema {
-  max-width: 12ch;
-  font-family: var(--fuente-titulo);
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  line-height: 1.1;
+form {
+  align-self: center;
+  justify-self: center;
+  width: 100%;
+  max-width: 22.5rem;
+  padding: 2rem 0;
+}
+
+h1 {
+  font-size: 2.75rem;
+}
+
+.intro {
+  margin: 0.75rem 0 2.5rem;
 }
 
 .nota {
   font-size: 0.875rem;
-}
-
-.acceso {
-  display: grid;
-  place-items: center;
-  padding: 3rem 1.5rem;
-}
-
-form {
-  width: 100%;
-  max-width: 25rem;
-}
-
-h1 {
-  font-size: 2.5rem;
-}
-
-.intro {
-  margin: 0.75rem 0 2rem;
+  text-align: center;
 }
 
 .campo {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
 }
 
 label {
   display: block;
-  margin-bottom: 0.25rem;
   color: var(--azul);
   font-family: var(--fuente-ui);
   font-size: 1.125rem;
@@ -63,15 +45,24 @@ label {
 
 input {
   width: 100%;
-  height: 3rem;
-  padding: 0 0.875rem;
-  border: 1px solid var(--gris-borde);
-  border-radius: 0.25rem;
-  background: var(--blanco);
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--gris-borde);
+  border-radius: 0;
+  background: none;
   color: #1f2937;
+  font-size: 1.125rem;
+
+  &:focus {
+    border-bottom-color: var(--azul);
+    box-shadow: 0 1px 0 var(--azul);
+    outline: 0;
+  }
 
   &[aria-invalid='true'] {
-    border-color: var(--burdeos);
+    border-bottom-color: var(--burdeos);
+    box-shadow: 0 1px 0 var(--burdeos);
   }
 }
 
@@ -79,14 +70,14 @@ input {
   position: relative;
 
   input {
-    padding-right: 6rem;
+    padding-right: 5rem;
   }
 }
 
 .ver {
   position: absolute;
   inset: 0 0 0 auto;
-  padding: 0 0.875rem;
+  padding: 0;
   border: 0;
   background: none;
   color: var(--azul);
@@ -103,19 +94,15 @@ input {
 
 .aviso {
   margin-bottom: 1.5rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--burdeos);
-  border-radius: 0.25rem;
-  background: var(--blanco);
   color: var(--burdeos);
   font-size: 0.875rem;
 }
 
 .entrar {
   width: 100%;
-  height: 3rem;
+  height: 3.375rem;
   border: 0;
-  border-radius: 0.25rem;
+  border-radius: 1.6875rem;
   background: var(--azul);
   color: var(--blanco);
   font-family: var(--fuente-titulo);
@@ -124,27 +111,5 @@ input {
 
   &:hover {
     background: var(--azul-oscuro);
-  }
-}
-
-@media (max-width: 48rem) {
-  .pagina {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
-  }
-
-  .portada {
-    gap: 0.75rem;
-    padding: 1.5rem;
-  }
-
-  .lema {
-    max-width: none;
-    font-size: 1.75rem;
-  }
-
-  .acceso {
-    place-items: start center;
-    padding-top: 2.5rem;
   }
 }

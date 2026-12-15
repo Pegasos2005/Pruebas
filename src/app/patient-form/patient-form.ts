@@ -175,18 +175,18 @@ export class PatientForm implements OnInit {
   protected borrar(paciente: Patient): void {
     if (confirm(`¿Borrar a ${paciente.nombre} ${paciente.apellido}? No se puede deshacer.`)) {
       this.store.borrar(paciente.id);
-      this.volver();
+      this.volver(undefined, null);
     }
   }
 
   /** Vuelve a la lista; si el paciente guardado ya no está en esa semana, a la de su llegada. */
-  protected volver(guardado?: Patient): void {
+  protected volver(guardado?: Patient, seleccionado = guardado?.id ?? this.id() ?? null): void {
     let inicio = inicioSemana(desdeIso(this.week()) ?? new Date());
     if (guardado && !this.store.enSemana(inicio).some(({ id }) => id === guardado.id)) {
       inicio = inicioSemana(desdeIso(guardado.fechaEntrada)!);
     }
     void this.router.navigate(['/patients'], {
-      queryParams: { week: aIso(inicio), view: this.view() },
+      queryParams: { week: aIso(inicio), view: this.view(), patient: seleccionado },
     });
   }
 }

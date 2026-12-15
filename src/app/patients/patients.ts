@@ -2,6 +2,7 @@ import { Component, computed, ElementRef, inject, input, signal, viewChild } fro
 import { RouterLink } from '@angular/router';
 import { isoATexto } from '../shared/format';
 import { aIso, desdeIso, IDIOMA, inicioSemana, textoSemana } from '../shared/week';
+import { Patient } from '../models/patient';
 import { PatientsStore } from './patients-store';
 
 const MONEDA = new Intl.NumberFormat(IDIOMA, {
@@ -29,18 +30,49 @@ export class Patients {
   readonly week = input<string>();
   /** Parámetro `?view=invoices` para ver las facturas. */
   readonly view = input<string>();
+  /** Parámetro `?patient=id` del paciente abierto en el panel; si falta, el primero de la lista. */
+  readonly patient = input<string>();
 
   private readonly inicio = computed(() => inicioSemana(desdeIso(this.week()) ?? new Date()));
   protected readonly semanaIso = computed(() => aIso(this.inicio()));
   protected readonly semana = computed(() => textoSemana(this.inicio()));
   protected readonly facturas = computed(() => this.view() === 'invoices');
   protected readonly pacientes = computed(() => this.store.enSemana(this.inicio()));
+  protected readonly seleccionado = computed<Patient | undefined>(
+    () => this.pacientes().find(({ id }) => id === this.patient()) ?? this.pacientes()[0],
+  );
+  protected readonly vista = computed(() => (this.facturas() ? 'invoices' : null));
   protected readonly menuAbierto = signal(false);
 
   protected readonly fecha = isoATexto;
 
   protected coste(precio: number | null): string {
     return precio === null ? '—' : MONEDA.format(precio);
+  }
+
+  protected detalles(p: Patient): { etiqueta: string; valor: string; pendiente?: boolean }[] {
+    const aprobacion = (etiqueta: string, iso: string) => ({
+      etiqueta,
+      valor: isoATexto(iso) || 'Pendiente',
+      pendiente: !iso,
+    });
+    return [
+      { etiqueta: 'DNI', valor: p.dni },
+      { etiqueta: 'Entrada', valor: isoATexto(p.fechaEntrada) },
+      { etiqueta: 'Salida', valor: isoATexto(p.fechaSalida) },
+      { etiqueta: 'Programa', valor: p.programa || '—' },
+      { etiqueta: 'Hotel', valor: p.hotel || '—' },
+      aprobacion('Psicólogo', p.fechaAprobacionPsicologo),
+      aprobacion('Fisio', p.fechaAprobacionFisio),
+      { etiqueta: 'Precio', valor: this.coste(p.precio) },
+    ];
+  }
+
+  /** En pantallas estrechas el detalle queda debajo de la lista: se lleva a la vista. */
+  protected mostrarDetalle(lista: HTMLElement, detalle: HTMLElement): void {
+    if (detalle.getBoundingClientRect().top > lista.getBoundingClientRect().bottom) {
+      detalle.scrollIntoView({ behavior: 'smooth' });
+    }
   }
 
   protected cerrarSiEsFuera(evento: Event): void {

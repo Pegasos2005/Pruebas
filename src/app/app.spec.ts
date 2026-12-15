@@ -128,6 +128,20 @@ describe('App', () => {
       expect(textos('td:last-child')[0]).toMatch(/12\.800\sSEK/);
     });
 
+    it('muestra en el panel el paciente elegido', async () => {
+      await harness.navigateByUrl('/patients');
+      expect(uno('h2').textContent).toBe('Lars Testsson');
+      await clic('tbody tr:nth-child(2) .ficha');
+      await vi.waitFor(() => expect(uno('h2').textContent).toBe('Elsa Testsson'));
+      expect(textos('.elegido .ficha')).toEqual(['Elsa']);
+      expect(textos('dd')).toContain('19820726-0000');
+
+      await clic('.editar');
+      await vi.waitFor(() => expect(uno('h1').textContent).toBe('Ficha del paciente'));
+      await clic('.acciones button:nth-child(2)');
+      await vi.waitFor(() => expect(uno('h2')?.textContent).toBe('Elsa Testsson'));
+    });
+
     it('crea, edita y borra un paciente, y lo guarda en el navegador', async () => {
       await harness.navigateByUrl('/patients/new?week=2027-03-03');
       expect(uno<HTMLInputElement>('#fechaSalida').value).toBe('09-03-2027');
@@ -139,7 +153,7 @@ describe('App', () => {
         fechaAprobacionFisio: '1/2/2027',
       });
       await clic('button[type=submit]');
-      await vi.waitFor(() => expect(router.url).toBe('/patients?week=2027-03-03'));
+      await vi.waitFor(() => expect(router.url).toMatch(/^\/patients\?week=2027-03-03&patient=/));
       await harness.fixture.whenStable();
       expect(textos('td')).toEqual(['Ada', 'Prueba', 'Pendiente', '01-02-2027', 'RA']);
       expect(JSON.parse(localStorage.getItem('svenskareapp.patients')!).at(-1)).toMatchObject({
@@ -148,13 +162,13 @@ describe('App', () => {
         precio: null,
       });
 
-      await clic('.ficha');
+      await clic('.editar');
       await vi.waitFor(() => expect(uno('h1').textContent).toBe('Ficha del paciente'));
       await rellenar({ nombre: 'Eva' });
       await clic('button[type=submit]');
       await vi.waitFor(() => expect(textos('td')[0]).toBe('Eva'));
 
-      await clic('.ficha');
+      await clic('.editar');
       await vi.waitFor(() => expect(uno('.borrar')).toBeTruthy());
       vi.stubGlobal('confirm', () => true);
       await clic('.borrar');

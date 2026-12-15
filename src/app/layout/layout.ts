@@ -12,7 +12,7 @@ import { Header } from './header';
   `,
   styles: `
     main {
-      max-width: 64rem;
+      max-width: 88rem;
       margin: 0 auto;
       padding: 1.5rem;
     }
